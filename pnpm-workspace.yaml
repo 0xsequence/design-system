@@ -1,8 +1,15 @@
 packages:
   - '.'
+
+publicHoistPattern:
+  - '*types*'
 minimumReleaseAge: 20160
 
 minimumReleaseAgeExclude:
+  # Locked before pnpm enforced minimumReleaseAge on existing lockfile entries.
+  # cross-spawn 7.1.0 fixes a critical advisory (#157); ws 8.23.1 arrived with happy-dom (#156).
+  - 'cross-spawn@7.1.0'
+  - 'ws@8.23.1'
   - '@0xsequence/*'
   - '@0xtrails/*'
   - '0xtrails'
@@ -31,3 +38,7 @@ overrides:
   'fflate@>=0.8.0 <0.8.3': '^0.8.3'
   'lodash@>=4.0.0 <4.18.0': '^4.18.0'
   'baseline-browser-mapping@>=2.0.0 <2.11.0': '^2.11.0'
+
+# Only these packages may run install scripts.
+allowBuilds:
+  esbuild: true # downloads its platform-specific binary

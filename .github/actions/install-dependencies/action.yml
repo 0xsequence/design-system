@@ -4,32 +4,13 @@ runs:
   using: 'composite'
 
   steps:
-    - name: Setup PNPM
-      uses: pnpm/action-setup@v4
+    - name: Setup pnpm and Node
+      uses: pnpm/setup@v3
       with:
-        run_install: false
-
-    - name: Get pnpm store directory
-      id: pnpm-cache
-      shell: bash
-      run: |
-        echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-    - name: Setup pnpm cache
-      uses: actions/cache@v4
-      with:
-        path: |
-          ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: |
-          ${{ runner.os }}-pnpm-store-
-
-    - name: Setup Node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 24
+        runtime: node@24
+        cache: true
+        install: false
 
     - name: Install dependencies
       shell: bash
       run: pnpm install --frozen-lockfile
-      if: ${{ steps.pnpm-cache.outputs.cache-hit != 'true' }}
